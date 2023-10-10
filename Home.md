@@ -101,19 +101,28 @@ SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.
 
 ### Encontrar el cliente que ha realizado la mayor cantidad de alquileres.
 
-*FALTA*
+**FALTA**
 
 ### Calcular el promedio de años de los autos en la tabla "Auto".
 
-*FALTA*
+**FALTA**
 
 ## 5. SUBCONSULTAS: 
 
 ### Mostrar los clientes que han realizado al menos una reserva.
+**NO SÉ SI SEA ASÍ**
+
+SELECT c.id_cliente, c.nombre FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente;
+
+<img width="179" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e21f87c9-6758-45fc-80ea-d07afa32c76e">
 
 ### Mostrar los autos que no han sido alquilados aún.
+`SELECT a.id_auto, a.marca, a.modelo FROM AutoPLSQL a LEFT JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_auto IS NULL;`
+
+<img width="191" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/745a8d60-8530-455e-ac73-346e89a75d2d">
 
 ### Encontrar los clientes que han alquilado el mismo auto más de una vez.
+**FALTA**
 
 ### Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
 
