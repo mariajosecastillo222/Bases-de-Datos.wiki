@@ -85,13 +85,27 @@ SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.
 
 ### Contar cuántos autos hay de cada marca en la tabla "Auto".
 
+`SELECT marca, COUNT(*) as cantidad FROM AutoPLSQL GROUP BY marca;`
+
+<img width="129" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/1417d8b6-acd5-4054-9734-515ffa5223d6">
+
 ### Calcular la duración promedio de los alquileres.
+`SELECT id_alquiler, AVG(fecha_fin - fecha_inicio) as duracion_promedio FROM AlquilerPLSQL GROUP BY id_alquiler;`
+
+<img width="186" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/0122e6ba-bca8-4d87-a293-d6b1ed93e810">
 
 ### Mostrar el número total de reservas realizadas en cada sucursal.
+`SELECT r.id_sucursal, COUNT(*) as total_reservas FROM ReservaPLSQL r GROUP BY r.id_sucursal;`
+
+<img width="169" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e545e89f-2d53-4033-9fe8-26d9015aaf79">
 
 ### Encontrar el cliente que ha realizado la mayor cantidad de alquileres.
 
+*FALTA*
+
 ### Calcular el promedio de años de los autos en la tabla "Auto".
+
+*FALTA*
 
 ## 5. SUBCONSULTAS: 
 
