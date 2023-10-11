@@ -125,17 +125,33 @@ SELECT c.id_cliente, c.nombre FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c
 **FALTA**
 
 ### Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
+**FALTA**
 
 ### Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva.
+**FALTA**
 
 ## 6. ACTUALIZACIONES Y ELIMINACIONES:
 
 ### Actualizar la dirección de un cliente específico.
+`UPDATE ClientePLSQL SET direccion = '9408 Alvarado Ramp, Grossbury, Kentucky 37569' WHERE id_cliente = '629';`
+
+<img width="117" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f95a3a79-2b99-4422-903f-9096abf3e859">
 
 ### Eliminar un auto de la tabla "Auto".
+`DELETE FROM AutoPLSQL WHERE id_auto = '849';`
+
+<img width="89" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/6d74ed0c-bfd4-4aab-826f-b80d318ce1a5">
 
 ### Marcar una reserva como completada actualizando la fecha de fin.
+**FALTA**
 
 ### Eliminar todas las reservas realizadas por un cliente específico.
 
+<img width="101" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/acc112c4-259c-455b-977d-559ed74bad7b">
+
 ### Actualizar el año de un auto en la tabla "Auto".
+
+`UPDATE AutoPLSQL SET ano = '2024' WHERE id_auto = '5';`
+
+<img width="115" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/fff9d9ba-2b7c-463a-a738-d1229ccb8fcb">
+
