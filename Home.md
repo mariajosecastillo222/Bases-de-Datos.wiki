@@ -146,6 +146,7 @@ SELECT c.id_cliente, c.nombre FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c
 **FALTA**
 
 ### Eliminar todas las reservas realizadas por un cliente específico.
+`DELETE FROM ReservaPLSQL WHERE id_cliente = '79';`
 
 <img width="101" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/acc112c4-259c-455b-977d-559ed74bad7b">
 
