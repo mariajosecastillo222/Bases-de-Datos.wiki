@@ -72,7 +72,7 @@ SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.
 
 <img width="280" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e9ba9e08-cca9-4af3-91e3-babde866175b">
 
-Muestra todas aquellas reservas realizadas por un cliente en especifico.
+Muestra todas aquellas reservas realizadas por un cliente en especifico, cuyo id es 33.
  
 ## 3. JOIN Y RELACIONES:
 
