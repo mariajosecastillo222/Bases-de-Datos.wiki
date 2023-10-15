@@ -7,25 +7,35 @@
 
 <img width="608" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/072d3679-2969-44cc-981b-95f9f6c781fd">
 
+Muestra la tabla Cliente. 
+
 ### 1.2. Mostrar todos los autos en la tabla "Auto".
 `SELECT * FROM AutoPLSQL;`
 
 <img width="221" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/7f4a8785-a138-436e-9de7-97306950c5b2">
+
+Muestra la tabla Auto. 
 
 ### 1.3. Mostrar todos los alquileres en la tabla "Alquiler".
 `SELECT * FROM AlquilerPLSQL;`
 
 <img width="369" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/276a62bb-e5e2-4c75-ad39-a5b2b52a1ce2">
 
+Muestra la tabla Alquiler. 
+
 ### 1.4. Mostrar todas las sucursales en la tabla "Sucursal".
 `SELECT * FROM SucursalPLSQL;`
 
 <img width="470" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/c00e94eb-ab0e-4280-9c71-a69a8f081a8e">
 
+Muestra la tabla Sucursal. 
+
 ### 1.5. Mostrar todas las reservas en la tabla "Reserva".
 `SELECT * FROM ReservaPLSQL;`
 
 <img width="277" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f87f67e8-05b5-4f68-83eb-7ebbe54f863b">
+
+Muestra la tabla Reserva. 
 
 ## 2. FILTROS Y ORDENAMIENTO:
 
@@ -34,26 +44,36 @@
 
 <img width="569" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/2d005a67-e235-4af3-a7d8-84effd5593f8">
 
+De la tabla clientes todos los cuales se llaman Juan. 
+
 ### 2.2. Mostrar los autos de marca "Toyota".
-`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota';`
+`SELECT * FROM AutoPLSQL WHERE MARCA = 'Toyota%';`
 
 <img width="229" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/d22f48b9-8d22-4735-bfe4-2f04894de965">
+
+De la tabla Autos aquellos que sean de la marca 'Toyota'. Cómo se puede ver en la imagen, ningún auto es de esa marca. 
 
 ### 2.3. Mostrar los alquileres que ocurrieron después de una fecha específica.
 `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio > TO_DATE('2023-05-23', 'YYYY-MM-DD');`
 
 <img width="376" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/cb02a865-a82d-4d94-851b-673e81a6782f">
 
+Se seleccionan los alquileres a partir de cierta fecha. 
+
 ### 2.4. Mostrar las sucursales ubicadas en "Madrid".
 SELECT * FROM SucursalPLSQL WHERE CIUDAD = 'Madrid'; 
 
 <img width="227" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/6ee8b92b-495f-4ba2-a6d4-3a816d04a460">
+
+Cómo se puede ver en la imagen no hay ninguna sucursal ubicada en la ciudad de Madrid. 
 
 ### 2.5. Mostrar las reservas realizadas por un cliente específico.
 SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.id_cliente WHERE s.id_cliente = '33';
 
 <img width="280" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e9ba9e08-cca9-4af3-91e3-babde866175b">
 
+Muestra todas aquellas reservas realizadas por un cliente en especifico.
+ 
 ## 3. JOIN Y RELACIONES:
 
 ### 3.1. Mostrar los alquileres con los nombres de los clientes y las marcas de los autos. 
@@ -61,25 +81,35 @@ SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.
 
 <img width="165" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/005ffdac-1c66-48f9-80a4-d72e18416915">
 
+Se ven los alquileres con los nombres de los clientes y las marcas de los autos. Esto por medio de las llaves foráneas id_cliente e id_auto y un INNER JOIN. 
+
 ### 3.2. Mostrar los clientes que han realizado reservas en una sucursal específica.
 `SELECT c.nombre, c.id_cliente FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente WHERE r.id_sucursal = '239';`
 
 <img width="153" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/ebcbb2f6-ba46-46a0-bc06-6c311422f120">
+
+Se ven los clientes (su nombre y id) que reservaron específicamente en una sucursal cuyo id es 239 en este caso. Esto por medio de un INNER JOIN del id_cliente.
 
 ### 3.3. Mostrar los autos que han sido alquilados junto con los nombres de los clientes.
 `SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente INNER JOIN AutoPLSQL a ON al.id_auto = a.id_auto;`
 
 <img width="224" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/943240e6-6bb3-4e83-bc2a-cb6f7c3fa6ab">
 
+Muestra los autos que han sido alquilados y el nombre del cliente que lo alquiló. Esto por medio de llaves foráneas como lo son el id_cliente e id_auto, con las que se hizo un INNER JOIN. 
+
 ### 3.4. Mostrar los detalles de las reservas con los nombres de los clientes y las ciudades de las sucursales.
 `SELECT c.nombre, s.ciudad, r.* FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente INNER JOIN SucursalPLSQL s ON r.id_sucursal = s.id_sucursal;`
 
 <img width="495" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/956f315f-3aa0-4790-a886-959cdd096755">
 
+Muestra los detalles de las reservas lo cual incluye los nombres de los clientes y la ciudad de la sucursal donde se realizó. Se hace por medio de un INNER JOIN que usa el id_cliente e id_sucursal. 
+
 ### 3.5. Mostrar los clientes que no han realizado ninguna reserva.
 `SELECT c.* FROM ClientePLSQL c LEFT JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente WHERE r.id_reserva IS NULL OR r.id_reserva = '';`
 
 <img width="225" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/eb5f9eec-2420-4bf1-8864-3e751e9d8008">
+
+Muestra aquellos clientes que no han hecho ninguna reserva.
 
 ## 4. AGREGACIÓN Y AGRUPAMIENTO:
 
