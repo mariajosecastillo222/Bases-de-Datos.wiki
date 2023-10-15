@@ -107,9 +107,9 @@ Muestra los detalles de las reservas lo cual incluye los nombres de los clientes
 ### 3.5. Mostrar los clientes que no han realizado ninguna reserva.
 `SELECT c.* FROM ClientePLSQL c LEFT JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente WHERE r.id_reserva IS NULL OR r.id_reserva = '';`
 
-<img width="225" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/eb5f9eec-2420-4bf1-8864-3e751e9d8008">
+<img width="489" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/527cfaff-1317-45f8-93eb-6dbdd09f74cb">
 
-Muestra aquellos clientes que no han hecho ninguna reserva.
+Muestra aquellos clientes que no han hecho ninguna reserva. En este caso es Mary Chapman. 
 
 ## 4. AGREGACIÓN Y AGRUPAMIENTO:
 
@@ -119,23 +119,51 @@ Muestra aquellos clientes que no han hecho ninguna reserva.
 
 <img width="129" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/1417d8b6-acd5-4054-9734-515ffa5223d6">
 
+Muestra la cantidad de autos agrupándolos por marca. 
+
 ### 4.2. Calcular la duración promedio de los alquileres.
 `SELECT id_alquiler, AVG(fecha_fin - fecha_inicio) as duracion_promedio FROM AlquilerPLSQL GROUP BY id_alquiler;`
 
 <img width="186" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/0122e6ba-bca8-4d87-a293-d6b1ed93e810">
+
+NO SEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 
 ### 4.3. Mostrar el número total de reservas realizadas en cada sucursal.
 `SELECT r.id_sucursal, COUNT(*) as total_reservas FROM ReservaPLSQL r GROUP BY r.id_sucursal;`
 
 <img width="169" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e545e89f-2d53-4033-9fe8-26d9015aaf79">
 
+`SELECT nombre AS nombre_sucursal, COUNT(id_reserva) AS reservas FROM SucursalPLSQL s INNER JOIN ReservaPLSQL r ON r.id_sucursal = s.id_sucursal GROUP BY nombre;`
+
+<img width="231" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/5a2c6793-ce35-409c-a4f1-0f82694ccb5c">
+
 ### 4.4. Encontrar el cliente que ha realizado la mayor cantidad de alquileres.
 
-**FALTA**
+`SELECT c.id_cliente, nombre, COUNT(al.id_alquiler) AS cantidad_alquileres
+FROM ClientePLSQL c
+INNER JOIN AlquilerPLSQL al ON al.id_cliente = c.id_cliente
+GROUP BY c.id_cliente, nombre
+HAVING COUNT(al.id_alquiler) = (
+    SELECT MAX(cantidad_alquileres)
+    FROM (
+        SELECT COUNT(id_alquiler) AS cantidad_alquileres
+        FROM ClientePLSQL
+        INNER JOIN AlquilerPLSQL ON AlquilerPLSQL.id_cliente = ClientePLSQL.id_cliente
+        GROUP BY ClientePLSQL.id_cliente
+    ) subquery
+);`
+
+<img width="261" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e9245758-cda5-4486-a640-26c748638463">
+
+Muestra el cliente que ha hecho la mayor cantidad de alquileres. 
 
 ### 4.5. Calcular el promedio de años de los autos en la tabla "Auto".
 
-**FALTA**
+`SELECT ROUND(AVG(ano)) AS promedio_anos FROM AutoPLSQL;`
+
+<img width="100" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/24c24056-cf1b-4974-998a-49d7d270a072">
+
+Muestra el promedio de los años de los autos. 
 
 ## 5. SUBCONSULTAS: 
 
