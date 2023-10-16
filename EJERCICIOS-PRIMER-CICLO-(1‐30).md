@@ -185,7 +185,7 @@ Muestra todos los clientes con al menos una reserva.
 
 <img width="191" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/745a8d60-8530-455e-ac73-346e89a75d2d">
 
-
+Muestra todos los autos que aún no son alquilados.
 
 ### 5.3. Encontrar los clientes que han alquilado el mismo auto más de una vez.
 
