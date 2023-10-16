@@ -6,10 +6,7 @@
 
 ### 1.1. Mostrar todos los clientes en la tabla "Cliente".
 
-`sql
-SELECT * FROM ClientePLSQL;`
-
-
+SELECT * FROM ClientePLSQL;
 
 <img width="608" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/072d3679-2969-44cc-981b-95f9f6c781fd">
 
