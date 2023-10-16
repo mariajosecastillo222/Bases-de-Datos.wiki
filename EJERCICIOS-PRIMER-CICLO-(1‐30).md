@@ -5,6 +5,7 @@
 ## 1. CONSULTAS BÁSICAS 
 
 ### 1.1. Mostrar todos los clientes en la tabla "Cliente".
+
 <pre>
 ```sql
 SELECT * FROM ClientePLSQL;
