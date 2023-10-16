@@ -135,11 +135,12 @@ Muestra aquellos clientes que no han hecho ninguna reserva. En este caso es Mary
 Muestra la cantidad de autos agrupándolos por marca. 
 
 ### 4.2. Calcular la duración promedio de los alquileres.
-`SELECT id_alquiler, AVG(fecha_fin - fecha_inicio) as duracion_promedio FROM AlquilerPLSQL GROUP BY id_alquiler;`
 
-<img width="186" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/0122e6ba-bca8-4d87-a293-d6b1ed93e810">
+`SELECT ROUND(AVG(fecha_fin-fecha_inicio),2) AS tiempo_promedio FROM AlquilerPLSQL; `
 
-NO SEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
+<img width="99" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/2307922b-7ac0-4b49-add3-c133a4e3251f">
+
+Cómo se puede ver la duración promedio de los alquileres es de 16. 
 
 ### 4.3. Mostrar el número total de reservas realizadas en cada sucursal.
 `SELECT r.id_sucursal, COUNT(*) as total_reservas FROM ReservaPLSQL r GROUP BY r.id_sucursal;`
@@ -215,7 +216,7 @@ Muestra aquellos clientes que alquilaron el mismo auto más de una vez.
 
 ### 5.4. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
 
-*FALTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*
+*FALTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*
 
 ### 5.5. Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva.
 
