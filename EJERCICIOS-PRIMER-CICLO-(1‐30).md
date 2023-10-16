@@ -133,9 +133,7 @@ NO SEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEEE
 
 <img width="169" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e545e89f-2d53-4033-9fe8-26d9015aaf79">
 
-`SELECT nombre AS nombre_sucursal, COUNT(id_reserva) AS reservas FROM SucursalPLSQL s INNER JOIN ReservaPLSQL r ON r.id_sucursal = s.id_sucursal GROUP BY nombre;`
-
-<img width="231" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/5a2c6793-ce35-409c-a4f1-0f82694ccb5c">
+Muestra el número total de reservas en cada sucursal. 
 
 ### 4.4. Encontrar el cliente que ha realizado la mayor cantidad de alquileres.
 
@@ -168,18 +166,29 @@ Muestra el promedio de los años de los autos.
 ## 5. SUBCONSULTAS: 
 
 ### 5.1. Mostrar los clientes que han realizado al menos una reserva.
-**NO SÉ SI SEA ASÍ**
 
-SELECT c.id_cliente, c.nombre FROM ClientePLSQL c INNER JOIN ReservaPLSQL r ON c.id_cliente = r.id_cliente;
+`SELECT c.id_cliente, c.nombre
+FROM ClientePLSQL c
+WHERE EXISTS (
+    SELECT 1
+    FROM ReservaPLSQL r
+    WHERE c.id_cliente = r.id_cliente
+);`
 
-<img width="179" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e21f87c9-6758-45fc-80ea-d07afa32c76e">
+<img width="603" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/68053afa-9859-4f2e-a0c9-3ce7a036a158">
+
+Muestra todos los clientes con al menos una reserva.
 
 ### 5.2. Mostrar los autos que no han sido alquilados aún.
+
 `SELECT a.id_auto, a.marca, a.modelo FROM AutoPLSQL a LEFT JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHERE al.id_auto IS NULL;`
 
 <img width="191" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/745a8d60-8530-455e-ac73-346e89a75d2d">
 
+
+
 ### 5.3. Encontrar los clientes que han alquilado el mismo auto más de una vez.
+
 **FALTA**
 
 ### 5.4. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
