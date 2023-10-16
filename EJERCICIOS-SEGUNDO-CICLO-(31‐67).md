@@ -327,7 +327,7 @@ Aún así, la consulta genera un error debido a que no existe una columna 'PRECI
 
 ### 63. 
 
-`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; ``
+`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; `
 
 
 ### 64. 
@@ -342,7 +342,7 @@ Aún así, la consulta genera un error debido a que no existe una columna 'PRECI
 
 ### 66. 
 
-`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; ``
+`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; `
 
 ### 67. 
 
