@@ -119,21 +119,21 @@ La consulta muestra únicamente las columnas marca y modelo de la tabla AutoPLSQ
 
 ### 43. 
 
-````sql
+`
 JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHER al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';
-```
+`
 
 <img width="205" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/9f2f7cf5-bcdd-4c93-8a85-96c1a9623f7a">
 
 Se intenta seleccionar la marca y el modelo de autos alquilados por el cliente con ID 1 y cuya fecha de inicio sea el 27/09/2023. Sin embargo, la consulta presenta un error debido a un problema de sintaxis. La palabra clave `WHER` debería ser `WHERE`. Además, la cláusula JOIN debe formar parte de una consulta completa que incluya una selección de columnas (mediante SELECT) u otra operación. La consulta corregida podría verse así:
 
-```sql
+`
 SELECT a.marca, a.modelo
 FROM ClientePLSQL c
 JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente
 JOIN AutoPLSQL a ON a.id_auto = al.id_auto
 WHERE al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';
-```
+`
 
 Esta consulta selecciona la marca y el modelo de autos alquilados por el cliente con ID 1 y con fecha de inicio el 27/09/2023. La corrección incluye la palabra clave `SELECT` para especificar las columnas que se desean en el resultado.
 
@@ -153,39 +153,119 @@ La consulta muestra aquellos alquileres cuya resta de la fecha final y la fecha 
 
 `SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
 
+<img width="207" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/2ddb5be1-cb9e-44a1-ac36-287fa02c81b7">
+
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que su código se puede cambiar por: 
+
+`SELECT nombre, numero_alquileres FROM (SELECT c.nombre, COUNT(*) AS numero_alquileres 
+FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;` 
+
+<img width="174" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/ada1f66c-4925-408b-9e80-3d7748d1aca1">
+
+Muestra el nombre del cliente y el mayor número de alquileres.
 
 ### 46. 
 
 `SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`
 
+<img width="205" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f1853248-6140-4467-ae89-c5a63501549f">
+
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que su código se puede cambiar por: 
+
+`SELECT marca, modelo, numero_alquileres 
+FROM (SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a 
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;`
+
+<img width="202" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/e05e0c67-a800-4dbf-a30f-bbe4c35dca75">
+
+
+Muestra la marca, modelo y el número de veces que fue alquilado el auto. Se muestra aquel que fue más veces alquilado. 
 
 ### 47. 
 
 `SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
 
+<img width="208" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/0b3c66ce-4d56-4bad-b089-262961cc5195">
+
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que cómo se vio anteriormente se puede cambiar por `WHERE rownum <= 1;`, a pesar de hacer este cambio retorna otro error debido a que AlquierPLSQL no tiene la columna id_sucursal, por lo que el código final queda de esta forma...
+
+`SELECT nombre, numero_alquileres
+FROM (
+    SELECT s.nombre, COUNT(*) AS numero_alquileres
+    FROM SucursalPLSQL s
+    JOIN ReservaPLSQL r ON s.id_sucursal = r.id_sucursal
+    JOIN AlquilerPLSQL al ON r.id_reserva = al.id_reserva
+    GROUP BY s.nombre
+    ORDER BY numero_alquileres DESC
+)
+WHERE ROWNUM <= 1;`
+
+<img width="171" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f7fbe1a9-6771-416c-ae9c-9e2ca7500351">
+
+La consulta da el nombre y número de alquileres de la sucursal con la mayor cantidad de alquileres.
 
 ### 48. 
 
 `SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`
 
+<img width="207" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/9e0d820e-2dd6-422f-aa0b-07a9c891a650">
+
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que cómo se vio anteriormente se puede cambiar por `WHERE rownum <= 1;`. Por ende, el código queda de esta forma...
+
+`SELECT mes, numero_alquileres FROM (SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, 
+COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) 
+ORDER BY numero_alquileres DESC) WHERE rownum <= 1;`
+
+<img width="143" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/5887bbaf-9815-45e8-8203-ac6af64522d4">
+
+La consulta muestra el mes y el número de alquileres realizados con mayor cantidad. 
 
 ### 49. 
 
 `SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1;`
 
+<img width="160" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/b528c451-12a4-468e-99bb-be6d8614c4a9">
 
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que cómo se vio anteriormente se puede cambiar. Además 'DAYOFWEEK' no existe en Oracle, esto se cambió por TO_CHAR(fecha_inicio, 'Day'). Por ende, el código queda de esta forma...
+
+`SELECT TO_CHAR(fecha_inicio, 'Day') AS dia_semana, COUNT(*) AS numero_alquileres
+FROM AlquilerPLSQL
+GROUP BY TO_CHAR(fecha_inicio, 'Day')
+ORDER BY numero_alquileres DESC
+FETCH FIRST 1 ROW ONLY;
+`
+
+<img width="175" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/b735562c-2bfc-42ad-a02c-0c9fc1d1b4dc">
+
+La consulta muestra día de la semana y el número de alquileres realizados.
 
 ### 50. 
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`
 
+<img width="206" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/3e158694-015b-4425-ae04-92ee5b510416">
 
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por lo que cómo se vio anteriormente se puede cambiar por `WHERE rownum <= 1;`. Por ende, el código queda así...
+
+`SELECT * FROM (SELECT * FROM AlquilerPLSQL ORDER BY precio DESC) WHERE rownum <= 1;`
+
+<img width="172" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/b28220b5-f257-4e85-9cd9-4cd120194d16">
+
+Aún así, la consulta genera un error debido a que no existe una columna 'PRECIO' en la tabla AlquierPLSQL.
 
 ### 51. 
 
 `SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1;`
 
+<img width="209" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/ffe637c1-ce32-4fd1-a79d-014f0b03b8f6">
 
+Esta consulta genera error ya que 'LIMIT 1' no es compatible con el sistema operativo de Oracle. Por ende, el código queda así...
+
+`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC FETCH FIRST 1 ROW ONLY;`
+
+Aún así, la consulta genera un error debido a que no existe una columna 'PRECIO' en la tabla AlquierPLSQL.
 
 ### 52. 
 
@@ -236,6 +316,36 @@ La consulta muestra aquellos alquileres cuya resta de la fecha final y la fecha 
 `SELECT * FROM AlquilerPLSQL WHERE fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30' AND id_sucursal IN (1, 2, 3); SELECT c.nombre, COUNT(*) AS numero_alquileres FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente GROUP BY c.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
 
 
+### 61. 
 
+`SELECT a.marca, a.modelo, COUNT(*) AS numero_alquileres FROM AutoPLSQL a JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto GROUP BY a.marca, a.modelo ORDER BY numero_alquileres DESC LIMIT 1;`
+
+
+### 62. 
+
+`SELECT s.nombre, COUNT(*) AS numero_alquileres FROM SucursalPLSQL s JOIN AlquilerPLSQL al ON s.id_sucursal = al.id_sucursal GROUP BY s.nombre ORDER BY numero_alquileres DESC LIMIT 1;`
+
+### 63. 
+
+`SELECT EXTRACT(MONTH FROM fecha_inicio) AS mes, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(MONTH FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; ``
+
+
+### 64. 
+
+`SELECT EXTRACT(DAYOFWEEK FROM fecha_inicio) AS dia_semana, COUNT(*) AS numero_alquileres FROM AlquilerPLSQL GROUP BY EXTRACT(DAYOFWEEK FROM fecha_inicio) ORDER BY numero_alquileres DESC LIMIT 1; `
+
+
+### 65. 
+
+`SELECT * FROM AlquilerPLSQL ORDER BY precio DESC LIMIT 1;`
+
+
+### 66. 
+
+`SELECT * FROM AlquilerPLSQL ORDER BY precio ASC LIMIT 1; ``
+
+### 67. 
+
+`SELECT * FROM ClientePLSQL WHERE nombre LIKE '%Juan%' AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30'; SELECT a.marca, a.modelo, a.ano FROM AutoPLSQL a WHERE precio < 10000 AND fecha_inicio BETWEEN '2023-09-01' AND '2023-09-30';`
  
 
