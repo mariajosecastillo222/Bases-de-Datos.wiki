@@ -39,7 +39,9 @@ Muestra la tabla Sucursal.
 
 Muestra la tabla Reserva. 
 
+
 ***
+
 
 ## 2. FILTROS Y ORDENAMIENTO:
 
@@ -78,6 +80,7 @@ SELECT sa.* FROM ClientePLSQL s INNER JOIN ReservaPLSQL sa ON s.id_cliente = sa.
 
 Muestra todas aquellas reservas realizadas por un cliente en especifico, cuyo id es 33.
  
+
 ***
 
 ## 3. JOIN Y RELACIONES:
@@ -117,7 +120,8 @@ Muestra los detalles de las reservas lo cual incluye los nombres de los clientes
 
 Muestra aquellos clientes que no han hecho ninguna reserva. En este caso es Mary Chapman. 
 
-*** 
+
+***
 
 ## 4. AGREGACIÓN Y AGRUPAMIENTO:
 
@@ -171,7 +175,9 @@ Muestra el cliente que ha hecho la mayor cantidad de alquileres.
 
 Muestra el promedio de los años de los autos. 
 
+
 ***
+
 ## 5. SUBCONSULTAS: 
 
 ### 5.1. Mostrar los clientes que han realizado al menos una reserva.
@@ -223,7 +229,9 @@ WHERE su.id_sucursal = 623;`
 
 Muestra los autos que fueron alquilados en la misma sucursal sonde se realizó una reserva, en este caso el id de la sucursal es 623. 
 
+
 ***
+
 
 ## 6. ACTUALIZACIONES Y ELIMINACIONES:
 
