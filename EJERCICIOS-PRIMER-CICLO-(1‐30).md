@@ -216,7 +216,16 @@ Muestra aquellos clientes que alquilaron el mismo auto más de una vez.
 
 ### 5.4. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
 
-*FALTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*
+`SELECT C.nombre AS nombre_cliente
+FROM ClientePLSQL C
+JOIN AlquilerPLSQL A ON C.id_cliente = A.id_cliente
+JOIN ReservaPLSQL R ON A.id_reserva = R.id_reserva
+JOIN SucursalPLSQL S ON R.id_sucursal = S.id_sucursal
+WHERE C.direccion = S.ciudad;`
+
+<img width="67" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/985c1879-c199-4007-adef-ac9a4fc73aab">
+
+Muestra los clientes que han realizado alquileres en la misma ciudad en la que viven, cómo se puede ver no hay ningún cliente.  
 
 ### 5.5. Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva.
 
