@@ -195,11 +195,24 @@ INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente AND al.id_auto = 4;`
 
 <img width="187" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/5960cb07-1c0a-43f7-ac64-f92b6a06c06a">
 
+Muestra aquellos clientes que alquilaron el mismo auto más de una vez. 
+
 ### 5.4. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
-**FALTA**
+
+*FALTAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA*
 
 ### 5.5. Encontrar los autos que han sido alquilados en la misma sucursal donde se realizó una reserva.
-**FALTA**
+
+`SELECT DISTINCT au.id_auto, au.marca, au.ano, su.id_sucursal
+FROM AutoPLSQL au
+INNER JOIN AlquilerPLSQL al ON au.id_auto = al.id_auto
+INNER JOIN ReservaPLSQL r ON al.id_reserva = r.id_reserva AND al.id_cliente = r.id_cliente
+INNER JOIN SucursalPLSQL su ON r.id_sucursal = su.id_sucursal
+WHERE su.id_sucursal = 623;`
+
+<img width="202" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/fdc853a9-35ec-49bd-977a-adfb984f20c7">
+
+Muestra los autos que fueron alquilados en la misma sucursal sonde se realizó una reserva, en este caso el id de la sucursal es 623. 
 
 ## 6. ACTUALIZACIONES Y ELIMINACIONES:
 
@@ -208,18 +221,31 @@ INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente AND al.id_auto = 4;`
 
 <img width="117" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f95a3a79-2b99-4422-903f-9096abf3e859">
 
+Se actualizó la dirección de un cliente en especifico, se hace la selección por medio del id del cliente y de un UPDATE.
+
 ### 6.2. Eliminar un auto de la tabla "Auto".
 `DELETE FROM AutoPLSQL WHERE id_auto = '849';`
 
 <img width="89" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/6d74ed0c-bfd4-4aab-826f-b80d318ce1a5">
 
+Se eliminó uno de los autos de la tabla auto, usando su id y DELETE.  
+
 ### 6.3. Marcar una reserva como completada actualizando la fecha de fin.
-**FALTA**
+
+`UPDATE ReservaPLSQL
+SET fecha_reserva = SYSDATE
+WHERE id_reserva = 863;`
+
+<img width="116" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/8e44f5a7-f934-41d0-b089-fd6718cf1e3c">
+
+Actualiza la fecha de finalización de la reserva cuyo id es 863, con la fecha y hora actuales. En este caso se actualizaron 3 filas. 
 
 ### 6.4. Eliminar todas las reservas realizadas por un cliente específico.
 `DELETE FROM ReservaPLSQL WHERE id_cliente = '79';`
 
 <img width="101" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/acc112c4-259c-455b-977d-559ed74bad7b">
+
+Se eliminó de las reservas un cliente especifico, por medio del id número 79. 
 
 ### 6.5. Actualizar el año de un auto en la tabla "Auto".
 
@@ -227,3 +253,4 @@ INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente AND al.id_auto = 4;`
 
 <img width="115" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/fff9d9ba-2b7c-463a-a738-d1229ccb8fcb">
 
+Actualiza el año del auto, cuyo id es 5. 
