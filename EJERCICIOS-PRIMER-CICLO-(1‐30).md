@@ -9,35 +9,35 @@
 
 <img width="608" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/072d3679-2969-44cc-981b-95f9f6c781fd">
 
-Muestra la tabla Cliente. 
+Muestra la tabla Cliente.  Contiene 4 columnas ID_cliente, nombre, dirección y teléfono.
 
 ### 1.2. Mostrar todos los autos en la tabla "Auto".
 `SELECT * FROM AutoPLSQL;`
 
 <img width="221" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/7f4a8785-a138-436e-9de7-97306950c5b2">
 
-Muestra la tabla Auto. 
+Muestra la tabla Auto. Contiene 4 columnas ID_auto, marca, modelo y año. 
 
 ### 1.3. Mostrar todos los alquileres en la tabla "Alquiler".
 `SELECT * FROM AlquilerPLSQL;`
 
 <img width="369" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/276a62bb-e5e2-4c75-ad39-a5b2b52a1ce2">
 
-Muestra la tabla Alquiler. 
+Muestra la tabla Alquiler. Contiene 6 columnas ID_alquiler, ID_cliente, ID_auto, fecha_inicio, fecha_fin y ID_reserva. 
 
 ### 1.4. Mostrar todas las sucursales en la tabla "Sucursal".
 `SELECT * FROM SucursalPLSQL;`
 
 <img width="470" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/c00e94eb-ab0e-4280-9c71-a69a8f081a8e">
 
-Muestra la tabla Sucursal. 
+Muestra la tabla Sucursal. Contiene 4 columnas ID_sucursal, nombre, ciudad y pais. 
 
 ### 1.5. Mostrar todas las reservas en la tabla "Reserva".
 `SELECT * FROM ReservaPLSQL;`
 
 <img width="277" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/f87f67e8-05b5-4f68-83eb-7ebbe54f863b">
 
-Muestra la tabla Reserva. 
+Muestra la tabla Reserva. Contiene 4 columnas ID_reserva, ID_cliente, ID_sucursal y fecha reserva. 
 
 
 ***
