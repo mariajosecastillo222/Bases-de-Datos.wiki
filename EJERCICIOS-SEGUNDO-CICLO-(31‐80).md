@@ -143,6 +143,9 @@ La consulta no muestra ningún resultado debido a que no hubo un auto alquilado 
 
 `SELECT * FROM AlquilerPLSQL WHERE fecha_fin - fecha_inicio > 7;`
 
+<img width="369" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/dca77a0e-c15f-4cf0-a479-75513e1a3eab">
+
+La consulta muestra aquellos alquileres cuya resta de la fecha final y la fecha de inicio sea mayor que 7. 
 
 ### 45. 
 
