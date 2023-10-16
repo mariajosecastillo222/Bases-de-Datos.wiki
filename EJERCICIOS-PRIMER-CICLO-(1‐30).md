@@ -1,5 +1,7 @@
 # CUADERNO PL/SLQ
 
+***
+
 ## 1. CONSULTAS BÁSICAS 
 
 ### 1.1. Mostrar todos los clientes en la tabla "Cliente".
