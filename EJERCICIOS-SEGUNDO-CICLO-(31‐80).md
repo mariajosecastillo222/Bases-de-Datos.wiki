@@ -119,7 +119,9 @@ La consulta muestra únicamente las columnas marca y modelo de la tabla AutoPLSQ
 
 ### 43. 
 
-`JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHER al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';`
+````sql
+JOIN AlquilerPLSQL al ON a.id_auto = al.id_auto WHER al.id_cliente = 1 AND al.fecha_inicio = '2023-09-27';
+```
 
 <img width="205" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/9f2f7cf5-bcdd-4c93-8a85-96c1a9623f7a">
 
