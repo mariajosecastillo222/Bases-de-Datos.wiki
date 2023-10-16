@@ -7,7 +7,7 @@
 ### 1.1. Mostrar todos los clientes en la tabla "Cliente".
 
 ```sql
-SELECT * FROM ClientePLSQL;```
+SELECT * FROM ClientePLSQL;`
 
 
 
