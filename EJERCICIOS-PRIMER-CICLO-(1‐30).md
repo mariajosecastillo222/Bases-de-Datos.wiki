@@ -189,7 +189,11 @@ Muestra todos los autos que aún no son alquilados.
 
 ### 5.3. Encontrar los clientes que han alquilado el mismo auto más de una vez.
 
-**FALTA**
+`SELECT c.id_cliente, c.nombre, al.id_auto
+FROM ClientePLSQL c
+INNER JOIN AlquilerPLSQL al ON c.id_cliente = al.id_cliente AND al.id_auto = 4;`
+
+<img width="187" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/5960cb07-1c0a-43f7-ac64-f92b6a06c06a">
 
 ### 5.4. Mostrar los clientes que han realizado alquileres en la misma ciudad en la que viven.
 **FALTA**
