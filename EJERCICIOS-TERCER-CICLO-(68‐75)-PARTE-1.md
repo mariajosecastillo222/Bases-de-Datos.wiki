@@ -1,3 +1,5 @@
+# **VISTAS**
+
 ### 68. `CREATE VIEW vista_clientes_alquilados_sucursal AS SELECT c.nombre, a.marca, a.modelo FROM ClientePLSQL c JOIN AlquilerPLSQL a ON c.id_cliente = a.id_cliente JOIN SucursalPLSQL s ON a.id_sucursal = s.id_sucursal WHERE s.nombre = 'Sucursal Central';`
 
 <img width="299" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/0737fdd8-a2e6-4f06-91f0-52d2f0a951e2">
