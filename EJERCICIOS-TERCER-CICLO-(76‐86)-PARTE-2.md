@@ -1,2 +1,177 @@
-### 76. Procedimiento 1
+# **TRIGGERS**
 
+### 76. Trigger 1
+
+`CREATE TRIGGER trg_insert_auto
+BEFORE INSERT ON AutoPLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de autos disponibles
+  UPDATE AutoPLSQL
+    SET numero_disponibles = numero_disponibles + 1
+  WHERE id_auto = NEW.id_auto;
+END;`
+
+
+<img width="380" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/844e9469-3a84-4773-bb05-156cab0afc60">
+
+
+### 77. Trigger 2
+
+`CREATE TRIGGER trg_delete_auto
+BEFORE DELETE ON AutoPLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de autos disponibles
+  UPDATE AutoPLSQL
+    SET numero_disponibles = numero_disponibles - 1
+  WHERE id_auto = OLD.id_auto;
+END;
+`
+
+
+
+### 78. Trigger 3
+
+`CREATE TRIGGER trg_update_auto
+BEFORE UPDATE ON AutoPLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de autos disponibles
+  IF NEW.numero_disponibles != OLD.numero_disponibles THEN
+    UPDATE AutoPLSQL
+      SET numero_disponibles = NEW.numero_disponibles
+      WHERE id_auto = NEW.id_auto;
+  END IF;
+END;
+`
+
+
+### 79. Trigger 4
+
+`CREATE TRIGGER trg_insert_cliente
+BEFORE INSERT ON ClientePLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de clientes
+  UPDATE ClientePLSQL
+    SET numero_clientes = numero_clientes + 1;
+END;
+`
+
+
+### 80. Trigger 5
+
+`CREATE TRIGGER trg_delete_cliente
+BEFORE DELETE ON ClientePLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de clientes
+  UPDATE ClientePLSQL
+    SET numero_clientes = numero_clientes - 1;
+END;
+`
+
+### 81. Trigger 6. 
+
+`CREATE TRIGGER trg_update_cliente
+BEFORE UPDATE ON ClientePLSQL
+FOR EACH ROW
+BEGIN
+  -- Actualizar el número de clientes
+  IF NEW.numero_alquileres != OLD.numero_alquileres THEN
+    UPDATE ClientePLSQL
+      SET numero_alquileres = NEW.numero_alquileres
+      WHERE id_cliente = NEW.id_cliente;
+  END IF;
+END;
+`
+
+# **PROCEDIMIENTOS**
+
+### 82. Procedimiento 1
+
+
+`CREATE PROCEDURE proc_calcular_precio_alquiler
+(
+  IN id_alquiler INT,
+  IN id_auto INT,
+  IN fecha_inicio DATE,
+  IN fecha_fin DATE
+)
+AS
+BEGIN
+  -- Calcular el precio del alquiler
+  DECLARE
+    precio_base NUMERIC(10, 2);
+    dias_alquiler INT;
+  BEGIN
+    precio_base := (SELECT precio FROM AutoPLSQL WHERE id_auto = id_auto);
+    dias_alquiler := (fecha_fin - fecha_inicio) + 1;
+    SET NEW.precio = precio_base * dias_alquiler;
+  END;
+END;
+`
+
+### 83. Procedimiento 2
+
+`CREATE PROCEDURE proc_listar_alquileres_cliente
+(
+  IN id_cliente INT
+)
+AS
+BEGIN
+  -- Listar los alquileres del cliente
+  SELECT *
+  FROM AlquilerPLSQL
+  WHERE id_cliente = id_cliente;
+END;
+`
+
+
+### 84. Procedimiento 3
+
+`CREATE PROCEDURE proc_listar_autos_sucursal
+(
+  IN id_sucursal INT
+)
+AS
+BEGIN
+  -- Listar los autos de la sucursal
+  SELECT *
+  FROM AutoPLSQL
+  WHERE id_sucursal = id_sucursal;
+END;
+`
+
+
+### 85. Procedimiento 4
+
+`CREATE PROCEDURE proc_agregar_auto
+(
+  IN marca VARCHAR(255),
+  IN modelo VARCHAR(255),
+  IN ano INT,
+  IN numero_disponibles INT
+)
+AS
+BEGIN
+  -- Insertar un nuevo auto
+  INSERT INTO AutoPLSQL (marca, modelo, ano, numero_disponibles)
+  VALUES (marca, modelo, ano, numero_disponibles);
+END;
+`
+
+### 86. Procedimiento 5
+
+`CREATE PROCEDURE proc_eliminar_auto
+(
+  IN id_auto INT
+)
+AS
+BEGIN
+  -- Eliminar un auto
+  DELETE FROM AutoPLSQL
+  WHERE id_auto = id_auto;
+END;
+`
