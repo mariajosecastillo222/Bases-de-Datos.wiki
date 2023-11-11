@@ -1,6 +1,4 @@
-### 31. 
-
-`SELECT * FROM ClientePLSQL;`
+### 31. `SELECT * FROM ClientePLSQL;`
 
 <img width="609" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/9efe650f-b40b-45c5-90c9-3cdfe2fdb43f">
 
