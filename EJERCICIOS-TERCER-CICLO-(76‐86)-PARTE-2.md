@@ -29,6 +29,7 @@ BEGIN
 END;
 `
 
+<img width="385" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/8a8b4704-0731-4507-a955-fe8656307aca">
 
 
 ### 78. Trigger 3
