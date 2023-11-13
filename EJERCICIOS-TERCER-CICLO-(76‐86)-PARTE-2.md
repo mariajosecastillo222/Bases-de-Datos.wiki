@@ -192,6 +192,7 @@ BEGIN
   VALUES (marca, modelo, ano, numero_disponibles);
 END;
 `
+
 <img width="514" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/33ac4603-d889-4e84-ad9e-13c56cc4f540">
 
 
