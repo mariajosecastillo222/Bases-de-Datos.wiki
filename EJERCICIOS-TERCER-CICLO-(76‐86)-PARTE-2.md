@@ -122,6 +122,9 @@ BEGIN
 END;
 `
 
+<img width="515" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/c5840579-0d79-4606-af0f-6c8995ffc1bd">
+
+
 ### 83. Procedimiento 2
 
 `CREATE PROCEDURE proc_listar_alquileres_cliente
@@ -136,6 +139,8 @@ BEGIN
   WHERE id_cliente = id_cliente;
 END;
 `
+
+<img width="502" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/fd36c69e-f6d1-4ad1-8e45-9c3927982445">
 
 
 ### 84. Procedimiento 3
@@ -152,6 +157,8 @@ BEGIN
   WHERE id_sucursal = id_sucursal;
 END;
 `
+
+<img width="504" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/71e2a626-12de-4040-82a0-ea53ad57133d">
 
 
 ### 85. Procedimiento 4
@@ -170,6 +177,7 @@ BEGIN
   VALUES (marca, modelo, ano, numero_disponibles);
 END;
 `
+<img width="514" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/33ac4603-d889-4e84-ad9e-13c56cc4f540">
 
 ### 86. Procedimiento 5
 
@@ -184,3 +192,5 @@ BEGIN
   WHERE id_auto = id_auto;
 END;
 `
+
+<img width="508" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/607175bd-38cc-491b-9a51-5321dfb4b7ad">
