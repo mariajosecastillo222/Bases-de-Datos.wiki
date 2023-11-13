@@ -47,6 +47,8 @@ BEGIN
 END;
 `
 
+<img width="423" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/088d307a-7d21-4108-af84-11d4960de94a">
+
 
 ### 79. Trigger 4
 
@@ -59,6 +61,7 @@ BEGIN
     SET numero_clientes = numero_clientes + 1;
 END;
 `
+<img width="382" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/adb780ac-7776-4dc4-8622-1dbf8bce3a08">
 
 
 ### 80. Trigger 5
@@ -72,6 +75,9 @@ BEGIN
     SET numero_clientes = numero_clientes - 1;
 END;
 `
+
+<img width="379" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/bf1e4d46-f618-44c1-8a56-b63c7dddc939">
+
 
 ### 81. Trigger 6. 
 
@@ -87,6 +93,8 @@ BEGIN
   END IF;
 END;
 `
+<img width="416" alt="image" src="https://github.com/mariajosecastillo222/Bases-de-Datos/assets/98104845/791521aa-5a3a-4234-9ece-3be4ee8180eb">
+
 
 # **PROCEDIMIENTOS**
 
